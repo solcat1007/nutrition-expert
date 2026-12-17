@@ -1,7 +1,7 @@
 {
   "name": "营养膳食诊断专家系统",
-  "description": "基于 MYCIN 置信度的膳食搭配推理 · 20+ 产生式规则",
-  "version": "2.1",
+  "description": "基于 MYCIN 置信度的膳食搭配推理 · 26 条产生式规则",
+  "version": "2.2",
   "author": "SOLCAT Expert Systems Lab",
   "rules": [
     {
@@ -438,8 +438,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "NU-09"
+        "NU-09",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -678,8 +678,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "NU-14"
+        "NU-14",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -918,8 +918,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "NU-19"
+        "NU-19",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -972,6 +972,260 @@
       "fire_count": 0
     },
     {
+      "id": "NU-21",
+      "name": "坚果过敏回避",
+      "conditions": [
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "坚果",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "坚果回避",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:坚果回避",
+          "value": "坚果回避",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-21",
+          "value": "坚果过敏须严格回避花生、腰果、核桃等坚果及其制品，留意酱料、烘焙品、沙拉里的隐藏配料，警惕交叉污染；外食主动告知，随身备好抗过敏药物，严重者遵医嘱。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "NU-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-22",
+      "name": "辛辣刺激约束",
+      "conditions": [
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "辛辣",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低刺激饮食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低刺激饮食",
+          "value": "低刺激饮食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-22",
+          "value": "胃食管反流、慢性胃炎或痔疮人群应减少辣椒、花椒与酒精刺激，改用葱姜蒜与柠檬等温和提味，避免空腹与睡前吃辣，症状明显时就医评估。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "NU-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-23",
+      "name": "高龄蛋白强化",
+      "conditions": [
+        {
+          "key": "年龄",
+          "op": ">=",
+          "value": 65,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "银发营养",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:银发营养",
+          "value": "银发营养",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-23",
+          "value": "65 岁以上老年人蛋白质需求约 1.0–1.2g/kg/天，优选鱼禽蛋奶豆等优质蛋白并均匀分配到三餐，关注钙、维生素 D 与维生素 B12，食物做软做细、少量多餐，防肌少症。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "NU-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-24",
+      "name": "控糖运动协同",
+      "conditions": [
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "控糖",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "运动",
+          "op": "==",
+          "value": "每周4次以上",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "控糖运动协同方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:控糖运动协同方案",
+          "value": "控糖运动协同方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-24",
+          "value": "控糖饮食配合每周 4 次以上规律运动可显著提升胰岛素敏感性：主食粗细搭配、运动前后监测血糖，避免空腹剧烈运动，随身备糖以防低血糖，药物方案遵医嘱调整。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "NU-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-25",
+      "name": "增肌高蛋白协同",
+      "conditions": [
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "增肌",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "饮食偏好",
+          "op": "contains",
+          "value": "高蛋白",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "增肌高蛋白协同方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:增肌高蛋白协同方案",
+          "value": "增肌高蛋白协同方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-25",
+          "value": "增肌期在每天 1.6–2.2g/kg 蛋白基础上需保证适度热量盈余与碳水供能，配合渐进抗阻训练与充足睡眠；高蛋白偏好者更要补足蔬菜、膳食纤维与饮水，肾功能异常者先咨询医生。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "NU-25"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "NU-EGG",
       "name": "SOLCAT 均衡（彩蛋）",
       "conditions": [
@@ -1020,8 +1274,8 @@
       "description": "隐藏彩蛋：输入 solcat均衡 触发",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "NU-EGG"
+        "NU-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }
